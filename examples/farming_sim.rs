@@ -630,9 +630,7 @@ fn main() {
         .add_systems(Update, check_scene_loaded)
         // This observer will attach components to entities in the scene based on their names.
         .add_observer(
-            |trigger: On<SceneLoaded>,
-             query: Query<(Entity, &Name)>,
-             mut commands: Commands| {
+            |trigger: On<SceneLoaded>, query: Query<(Entity, &Name)>, mut commands: Commands| {
                 for entity in trigger.event().entities.iter() {
                     if let Ok((entity, name)) = query.get(*entity) {
                         let mut entity_commands = commands.entity(entity);

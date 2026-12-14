@@ -13,10 +13,11 @@ use crate::thinker::{Action, ActionSpan, Actor};
 /// Action system implementors should be mindful of taking appropriate action
 /// on all of these states, and be particularly careful when ignoring
 /// variants.
-#[derive(Debug, Clone, Component, Eq, PartialEq, Reflect)]
+#[derive(Debug, Clone, Component, Default, Eq, PartialEq, Reflect)]
 #[component(storage = "SparseSet")]
 pub enum ActionState {
     /// Initial state. No action should be performed.
+    #[default]
     Init,
 
     /// Action requested. The Action-handling system should start executing
@@ -43,12 +44,6 @@ pub enum ActionState {
     /// The Action failed. This is used by Composite Actions to determine
     /// whether to halt execution.
     Failure,
-}
-
-impl Default for ActionState {
-    fn default() -> Self {
-        Self::Init
-    }
 }
 
 impl ActionState {

@@ -445,7 +445,7 @@ pub fn thinker_system(
                 }
             }
         }
-        if iterations.index % 500 == 0 && start.elapsed() > iterations.max_duration {
+        if iterations.index.is_multiple_of(500) && start.elapsed() > iterations.max_duration {
             return;
         }
     }
